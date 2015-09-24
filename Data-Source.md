@@ -27,6 +27,6 @@ The default implementation uses a semicolon (;) to separate values in a line. Yo
 
 It is convenient to supply the name fields name inside the first line of a file. This is also the default behaviour for the mapping of FileDataSource. You can adopt the behaviour by overriding the method `getMappings()` and supply a array of Strings as the field names of your values. Note that the default implementation skips the first line as it usually contains the headers. You can set the number of lines to skip (e.g. 0) by overriding the method `skipLines()`.
 
-For an example on how to implement a custom data source for a CSV file see the sample project (com.github.mrgoro.interactivedata.spring.sample.datasource.UserCsvDataSource).
+For an example on how to implement a custom data source for a CSV file see the sample project ([UserCsvDataSource](https://github.com/MrGoro/InteractiveData/blob/master/interactive-data-spring-sample/src/main/java/com/github/mrgoro/interactivedata/spring/sample/datasource/UserCsvDataSource.java)).
 
 # JpaSpecificationDataSource
