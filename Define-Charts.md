@@ -90,5 +90,3 @@ A pie chart consists of ists data (a list of values) and corresponding labels. B
     )
 
 @Field allows to specify filters and operations directly on the field. If the functions apply an field that are visualized this makes the specification more readable and easier to understand. See the @Chart documentation above on information how to specify filters and operations.
-
-## Heatmap
