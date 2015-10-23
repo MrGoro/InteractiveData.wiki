@@ -1,4 +1,4 @@
-Every visualization needs a data source to pull the data to visualize.
+Every visualization needs a data source to pull the data for visualization.
 
 You can create a data source by creating a class that implements the interface DataSource. The class has to implement the following method:
 
@@ -16,8 +16,8 @@ To create a custom data source all you have to do is create a class that extends
 
 Your implementation has to provide a stream of objects - your custom data. That's it!
 
-# FileDataSource
-The `com.github.mrgoro.interactivedata.api.data.sourceFileDataSource` is an advanced version of the StreamDataSource at it relies on the behaviour of the StreamDataSource. FileDataSource is optimized for use with data files, such as CSV. For files the usage of this base class is easier as it provides additional help to convert your file into the Stream required for StreamDataSource.
+# File based DataSource
+The FileDataSource is an advanced version of the StreamDataSource at it relies on the behaviour of the StreamDataSource. FileDataSource is optimized for use with data files, such as CSV. For files the usage of this base class is easier as it provides additional help to convert your file into the Stream required for StreamDataSource.
 
 To create a DataSource for your file, create a new class that extends FileDataSource. At least your class has to implement the following method to return the Path to your data file:
 
@@ -29,4 +29,13 @@ It is convenient to supply the name fields name inside the first line of a file.
 
 For an example on how to implement a custom data source for a CSV file see the sample project ([UserCsvDataSource](https://github.com/MrGoro/InteractiveData/blob/master/interactive-data-spring-sample/src/main/java/com/github/mrgoro/interactivedata/spring/sample/datasource/UserCsvDataSource.java)).
 
-# JpaSpecificationDataSource
+# JPA Database DataSource
+JpaSpecificationDataSource is an abstraction of the StreamDataSource for use with databases. Currently it relies on the Spring integration module. It leverages the possibilities of a JpaSpecificationExecutor of the Spring Data JPA project for quering data.
+
+To implement a DataSource for your JPA database you have to create a custom class that extends JpaSpecificationExecutor and override the abstract method getRepository().
+
+    protected abstract JpaSpecificationExecutor<T> getRepository();
+
+The easiest way to provide a JpaSpecificationExecutor is by providing a Repository (e.g. CrudRepository, PagingAndSortingRepository) of Spring Data JPA. See the [reference documentation of Spring Data JPA](http://docs.spring.io/spring-data/jpa/docs/current/reference/html/#repositories) on detailed information on repositories.
+
+For an example usage see the [TemperatureDataSource](https://github.com/MrGoro/interactive-data-sample/blob/master/src/main/java/com/github/mrgoro/interactivedata/spring/sample/datasource/TemperatureDataSource.java) of the sample app and its corresponding [TemperatureRepository](https://github.com/MrGoro/interactive-data-sample/blob/master/src/main/java/com/github/mrgoro/interactivedata/spring/sample/repository/TemperatureRepository.java).
