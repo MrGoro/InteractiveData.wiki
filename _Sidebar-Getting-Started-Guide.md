@@ -11,8 +11,8 @@
 
 **Additional Guides**
 
-* Create a custom filter
-* Create a custom granularity
-* Craate a custom function
-* Create a custom visualization type
-* Create a custom base datasource
+[Create a custom filter / operation](https://github.com/MrGoro/InteractiveData/wiki/Use-the-API)
+
+[Create a custom visualization type](https://github.com/MrGoro/InteractiveData/wiki/Use-the-API)
+
+[Create a custom base datasource](https://github.com/MrGoro/InteractiveData/wiki/Use-the-API)
