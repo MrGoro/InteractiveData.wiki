@@ -17,7 +17,7 @@ To create a custom data source all you have to do is create a class that extends
 Your implementation has to provide a stream of objects - your custom data. That's it!
 
 # File based DataSource
-The FileDataSource is an advanced version of the StreamDataSource at it relies on the behaviour of the StreamDataSource. FileDataSource is optimized for use with data files, such as CSV. For files the usage of this base class is easier as it provides additional help to convert your file into the Stream required for StreamDataSource.
+The FileDataSource is an advanced version of the StreamDataSource that relies on the behaviour of the StreamDataSource. FileDataSource is optimized for use with data files, such as CSV. For files the usage of this base class is easier as it provides additional help to convert your file into the Stream required for StreamDataSource.
 
 To create a DataSource for your file, create a new class that extends FileDataSource. At least your class has to implement the following method to return the Path to your data file:
 
@@ -27,7 +27,7 @@ The default implementation uses a semicolon (;) to separate values in a line. Yo
 
 It is convenient to supply the name fields name inside the first line of a file. This is also the default behaviour for the mapping of FileDataSource. You can adopt the behaviour by overriding the method `getMappings()` and supply a array of Strings as the field names of your values. Note that the default implementation skips the first line as it usually contains the headers. You can set the number of lines to skip (e.g. 0) by overriding the method `skipLines()`.
 
-For an example on how to implement a custom data source for a CSV file see the sample project ([UserCsvDataSource](https://github.com/MrGoro/InteractiveData/blob/master/interactive-data-spring-sample/src/main/java/com/github/mrgoro/interactivedata/spring/sample/datasource/UserCsvDataSource.java)).
+For an example on how to implement a custom data source for a [CSV file](https://github.com/MrGoro/interactive-data-sample/blob/master/src/main/resources/data.csv) see the [UserCsvDataSource](https://github.com/MrGoro/interactive-data-sample/blob/master/src/main/java/com/github/mrgoro/interactivedata/spring/sample/datasource/UserCsvDataSource.java) from the sample app.
 
 # JPA Database DataSource
 JpaSpecificationDataSource is an abstraction of the StreamDataSource for use with databases. Currently it relies on the Spring integration module. It leverages the possibilities of a JpaSpecificationExecutor of the Spring Data JPA project for quering data.
